@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- THE PAPER ZOO: offline canvas, responsive viewport, accessible live status. -->
+<title>THE PAPER ZOO · Find every little fold</title>
+<meta name="theme-color" content="#102f33">
+<meta name="description" content="Twelve extraordinary paper enclosures. Two pictures. Find every mischievous little fold.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23123638%22/%3E%3Cpath d=%22M7 18 30 37 23 51 17 38zm17 24 20-21 14-6-12 20-13 8zm20-21 5-8 10 2-11 4z%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22m25 41 14-7%22 stroke=%22%23fff3d6%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #102f33; }
+  body { display: grid; place-items: center; }
+  #game { width: min(100vw, 177.7778vh); height: min(100vh, 56.25vw); display: block; touch-action: none; outline: none; }
+  #game:focus-visible { outline: 2px solid #ffc83d; outline-offset: -2px; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="The Paper Zoo. Compare the two paper enclosures. Click a difference in either picture, or use arrow keys and Enter. H hints, Z magnifies, Escape pauses, M mutes.">Your browser needs Canvas 2D to visit The Paper Zoo.</canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
