@@ -37,9 +37,9 @@ export function stageShot(app, name, seed) {
   app.keyboardAim = false;
   app.activePanel = 0;
   app.lens = name === 'cover';
-  // The cover studies the acacia's folded canopy above the busy enclosure.
-  // Its rim clears all four discoveries and the central 200×160 viewing area.
-  app.aim = { x: 210, y: 88 };
+  // The cover studies bold zebra stripes and grass in the lower-left enclosure.
+  // Both lenses clear all four discovery rings, the gutter, and the HUD.
+  app.aim = { x: 140, y: 425 };
   if (name === 'aquarium') {
     useHint(game);
     if (game.hint) game.hint.age = 1.6;
