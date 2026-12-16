@@ -37,9 +37,9 @@ export function stageShot(app, name, seed) {
   app.keyboardAim = false;
   app.activePanel = 0;
   app.lens = name === 'cover';
-  // The cover studies the giraffe's head and a sky butterfly above the canopy.
+  // The cover studies the acacia's folded canopy above the busy enclosure.
   // Its rim clears all four discoveries and the central 200×160 viewing area.
-  app.aim = { x: 288, y: 84 };
+  app.aim = { x: 210, y: 88 };
   if (name === 'aquarium') {
     useHint(game);
     if (game.hint) game.hint.age = 1.6;

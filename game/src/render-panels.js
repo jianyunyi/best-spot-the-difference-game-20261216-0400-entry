@@ -208,6 +208,17 @@ function drawMagnifier(ctx, buffer, panel, aim, active) {
   const x = panel.x + px;
   const y = panel.y + py;
   ctx.save();
+  // The handle is a rolled paper strip tucked beside the rim.
+  ctx.save();
+  ctx.translate(x + 49, y + 49);
+  ctx.rotate(-Math.PI / 4);
+  ctx.fillStyle = '#3a2a12';
+  ctx.fillRect(-9, 1, 18, 25);
+  ctx.fillStyle = '#e8d2a6';
+  ctx.fillRect(-7, 0, 14, 23);
+  ctx.fillStyle = '#fff6e3';
+  ctx.fillRect(-5, 0, 4, 23);
+  ctx.restore();
   ctx.strokeStyle = '#061c23';
   ctx.lineWidth = 14;
   ctx.beginPath();

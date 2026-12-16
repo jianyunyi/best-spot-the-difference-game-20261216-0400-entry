@@ -545,30 +545,39 @@ function pauseScreen(ctx, app) {
   button(ctx, app, 'FIELD GUIDE', 640, 456, 165, 36, 'help', { size: 19 });
 }
 
-function recapItem(ctx, difference, index, x, y, width) {
+function recapItem(ctx, buffer, difference, x, y) {
+  ctx.fillStyle = '#102F3340';
+  ctx.fillRect(x + 3, y + 4, 96, 72);
+  ctx.drawImage(buffer, difference.x - 48, difference.y - 36, 96, 72, x, y, 96, 72);
+  ctx.strokeStyle = '#E8D2A6';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x, y, 96, 72);
   ctx.beginPath();
-  ctx.arc(x + 11, y, 11, 0, Math.PI * 2);
-  ctx.fillStyle = '#F2D476';
-  ctx.fill();
-  check(ctx, x + 11, y, INK, 0.85);
-  fitText(ctx, difference.label || `Difference ${index + 1}`, x + 34, y, width - 37, 20, '#375E4D', 'left', 600);
-  if (difference.golden) craneStamp(ctx, x + width - 4, y, 0.24, '#B88113');
+  ctx.arc(x + 48, y + 36, 25, 0, Math.PI * 2);
+  ctx.strokeStyle = '#3A2A12';
+  ctx.lineWidth = 7;
+  ctx.stroke();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  craneStamp(ctx, x + 70, y + 15, 0.16);
 }
 
 function victoryScreen(ctx, app) {
   const game = app.game;
   const stars = app.resultStars || resultStars(game);
-  veil(ctx, 0.87);
+  ctx.fillStyle = ['#F4E7CC', '#16525C', '#3B2760'][game.scene.chapter];
+  ctx.fillRect(0, 0, 1280, 720);
   paperTicket(ctx, 40, 40, 1200, 640);
   victoryConfetti(ctx, game.scene.chapter);
   text(ctx, game.endless ? 'ENDLESS MENAGERIE' : `${chapterName(game.scene).toUpperCase()} · ENCLOSURE ${String(game.scene.index + 1).padStart(2, '0')}`, 640, 76, 22, '#76836C', 'center', 800);
   text(ctx, 'ENCLOSURE CLEAR!', 640, 133, 64, INK, 'center', 900, true);
   for (let i = 0; i < 3; i += 1) {
-    const starY = i === 1 ? 211 : 227;
-    foldedStar(ctx, 512 + i * 128, starY, 48,
+    const starY = i === 1 ? 219 : 235;
+    foldedStar(ctx, 512 + i * 128, starY, 55,
       i < stars ? GOLD : '#DAD4BC', i < stars ? '#C79629' : '#C5C0AA');
   }
-  text(ctx, stars === 3 ? 'MASTER KEEPER' : stars === 2 ? 'SHARP-EYED KEEPER' : 'BEAUTIFULLY SPOTTED', 640, 286, 22, '#7F8668', 'center', 800);
+  text(ctx, stars === 3 ? 'MASTER KEEPER' : stars === 2 ? 'SHARP-EYED KEEPER' : 'BEAUTIFULLY SPOTTED', 640, 298, 22, '#7F8668', 'center', 800);
   text(ctx, comma(game.score), 278, 335, 56, '#B88113', 'center', 900);
   text(ctx, 'SCORE', 278, 374, 24, '#73806A', 'center', 800);
   text(ctx, `${accuracyPercent(game)}%`, 1000, 335, 56, INK, 'center', 900);
@@ -579,26 +588,27 @@ function victoryScreen(ctx, app) {
   text(ctx, `${game.found.length} / ${game.scene.differences.length} FOUND`, 1192, 427, 20, '#7B856E', 'right', 800);
 
   const differences = game.scene.differences.filter(item => game.found.includes(item.id));
-  const rows = Math.ceil(differences.length / 2);
+  const buffer = getSceneBuffers(game.scene)[1];
+  const columns = Math.ceil(differences.length / 2);
   differences.forEach((difference, index) => {
-    const column = index < rows ? 0 : 1;
-    const row = column === 0 ? index : index - rows;
-    recapItem(ctx, difference, index, 89 + column * 568, 459 + row * 23, 516);
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const rowLength = Math.min(columns, differences.length - row * columns);
+    const left = (1280 - (rowLength * 96 + (rowLength - 1) * 24)) / 2;
+    recapItem(ctx, buffer, difference, left + column * 120, 445 + row * 83);
   });
 
-  line(ctx, 88, 599, 1192, 599, '#D8CEB0');
-  button(ctx, app, 'ZOO MAP', 88, 618, 166, 42, 'map', { size: 21 });
+  button(ctx, app, 'ZOO MAP', 411, 366, 166, 32, 'map', { size: 21 });
   const last = !game.endless && game.scene.index >= 11;
-  button(ctx, app, last ? 'ENDLESS  →' : 'NEXT ENCLOSURE  →', 273, 618, 283, 42,
+  button(ctx, app, last ? 'ENDLESS  →' : 'NEXT ENCLOSURE  →', 596, 366, 283, 32,
     last ? 'endless' : 'next', { primary: true, size: 22 });
   const unlocked = app.progress?.endlessUnlocked || app.showEndlessUnlock;
   if (unlocked) {
-    polygon(ctx, [[850, 612], [1192, 612], [1182, 638], [1192, 664], [850, 664], [860, 638]], '#F2B705');
-    craneStamp(ctx, 883, 635, 0.37, '#8E6B18');
-    text(ctx, 'ENDLESS MENAGERIE', 912, 628, 19, '#3A2A12', 'left', 800);
-    text(ctx, 'UNLOCKED', 912, 651, 19, '#3A2A12', 'left', 800);
+    polygon(ctx, [[88, 608], [1192, 608], [1172, 644], [1192, 680], [88, 680], [108, 644]], '#F2B705');
+    craneStamp(ctx, 160, 644, 0.5, '#8E6B18');
+    text(ctx, 'ENDLESS MENAGERIE UNLOCKED', 674, 645, 36, '#3A2A12', 'center', 900);
   } else {
-    text(ctx, 'A new fold in your collection.', 1192, 639, 22, '#6A7D65', 'right', 500, true);
+    text(ctx, 'A new fold in your collection.', 640, 644, 26, '#6A7D65', 'center', 500, true);
   }
 }
 
